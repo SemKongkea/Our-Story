@@ -1,0 +1,3420 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font:
+          14px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: #fff;
+        color: #000;
+      }
+      img {
+        max-width: 100%;
+      }
+      [hidden]:not([hidden="until-found" i]) {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <title>Our Story</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@500;700&family=DM+Mono:wght@400;500&display=swap"
+    />
+    <style>
+      /* Layout: one full-screen stage. A tap-to-bloom flower scene opens, then seven scenes you tap through: note, our month, greeting card, album, envelope, finale.
+   Single deliberate look (cream + mint, night-teal finale), so no dark-mode variants. */
+      :root {
+        --cream: #faf7de;
+        --mint: #e0f7f4;
+        --paper: #fffdf3;
+        --ink: #16302d;
+        --muted: #486360;
+        --line: #bad8d2;
+        --teal: #1b6b62;
+        --coral: #c2492f;
+        --night: #0f2421;
+        --glow: #9fe8dc;
+        --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+        --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --script: "Dancing Script", "Brush Script MT", cursive;
+        --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 16px;
+        line-height: 1.55;
+        overflow: hidden;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      p {
+        margin: 0;
+      }
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 700;
+      }
+      :focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+      }
+
+      .app {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            70% 45% at 12% 105%,
+            var(--mint) 0,
+            rgba(224, 247, 244, 0) 70%
+          ),
+          radial-gradient(
+            55% 40% at 95% 100%,
+            var(--mint) 0,
+            rgba(224, 247, 244, 0) 70%
+          ),
+          radial-gradient(
+            50% 30% at 80% 0,
+            var(--mint) 0,
+            rgba(224, 247, 244, 0) 70%
+          ),
+          var(--cream);
+      }
+      #decor {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        transition: opacity 0.8s;
+      }
+      .app[data-scene="0"] #decor,
+      .app[data-scene="8"] #decor {
+        opacity: 0;
+      }
+
+      /* scenes */
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        overflow-x: hidden;
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.7s ease,
+          visibility 0s 0.7s;
+      }
+      .scene.active {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.7s ease;
+      }
+      .inner {
+        margin: auto;
+        width: 100%;
+        max-width: 940px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding-block: 64px 96px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .script {
+        font-family: var(--script);
+        font-weight: 700;
+        line-height: 1.05;
+      }
+      .paper {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 14px 36px rgba(22, 48, 45, 0.12);
+      }
+      .btn {
+        border: 1px solid var(--ink);
+        background: transparent;
+        border-radius: 999px;
+        padding: 8px 18px;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .btn:hover {
+        background: var(--ink);
+        color: var(--cream);
+      }
+      .btn.solid {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: var(--cream);
+      }
+      .btn.solid:hover {
+        filter: brightness(1.1);
+      }
+
+      /* scene 0: bloom */
+      .s0 canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+      .tap {
+        position: absolute;
+        left: 50%;
+        bottom: calc(14%);
+        transform: translateX(-50%);
+        border: 0;
+        background: rgba(250, 247, 222, 0.88);
+        color: var(--ink);
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-family: var(--script);
+        font-size: 1.5rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(22, 48, 45, 0.15);
+        transition: opacity 0.5s;
+      }
+      .tap::before {
+        content: "";
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--coral);
+        margin-right: 10px;
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+      .tap.gone {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .for {
+        position: absolute;
+        top: calc(22px);
+        left: max(16px, env(safe-area-inset-left, 0px));
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: opacity 0.5s;
+      }
+      .for.gone {
+        opacity: 0;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.6);
+          opacity: 0.4;
+        }
+      }
+
+      /* scene 1: note + bouquet */
+      .pair {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        width: 100%;
+      }
+      .note {
+        flex: 1 1 300px;
+        max-width: 460px;
+        padding: clamp(22px, 4vw, 36px);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+      }
+      .note h2 {
+        font-family: var(--script);
+        font-size: clamp(2.2rem, 6vw, 3.2rem);
+        color: var(--teal);
+      }
+      .note p.txt {
+        color: var(--muted);
+      }
+      .bouq {
+        flex: 0 1 260px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        background: var(--mint);
+      }
+      #bq {
+        width: 220px;
+        height: 280px;
+        max-width: 100%;
+      }
+
+      /* scene 2: our month */
+      .us {
+        width: 100%;
+        max-width: 640px;
+        padding: clamp(20px, 4vw, 32px);
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .clock {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        border-block: 2px solid var(--ink);
+      }
+      .cell {
+        padding: 14px 4px 12px;
+        border-right: 1px solid var(--line);
+        text-align: center;
+        min-width: 0;
+      }
+      .cell:last-child {
+        border-right: 0;
+      }
+      .num {
+        display: block;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(1.5rem, 6vw, 2.6rem);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .cell:nth-child(-n + 2) .num {
+        color: var(--coral);
+      }
+      .unit {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .next {
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        color: var(--muted);
+        text-align: center;
+      }
+      .next b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .meet {
+        border: 2px dashed var(--coral);
+        border-radius: 14px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .meet .big {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(1.4rem, 5vw, 2.1rem);
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+      .meet .big small {
+        font-size: 0.55em;
+        font-weight: 500;
+        color: var(--muted);
+        margin: 0 6px 0 2px;
+      }
+      .meet .when {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .acts {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+        flex: none;
+      }
+      .btn.sm {
+        padding: 6px 14px;
+        white-space: nowrap;
+      }
+      .song a {
+        font-size: 0.8rem;
+      }
+
+      /* record player popup */
+      .player {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(15, 36, 33, 0.62);
+        opacity: 0;
+        transition: opacity 0.35s;
+        overflow: auto;
+      }
+      .player[hidden] {
+        display: none;
+      }
+      .player.show {
+        opacity: 1;
+      }
+      .pl-card {
+        position: relative;
+        margin: auto;
+        width: min(100%, 400px);
+        padding: 26px 22px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+        transform: translateY(34px) scale(0.94);
+        transition: transform 0.5s cubic-bezier(0.2, 1.2, 0.3, 1);
+      }
+      .player.show .pl-card {
+        transform: none;
+      }
+      .pl-close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--cream);
+        font-size: 1.3rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .deck {
+        position: relative;
+        width: min(76vw, 300px);
+        aspect-ratio: 1/0.76;
+        margin-top: 6px;
+      }
+      .sleeve {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        margin-top: -29%;
+        width: 58%;
+        aspect-ratio: 1;
+        z-index: 2;
+        background: var(--mint);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: 0 10px 24px rgba(22, 48, 45, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--teal);
+        font-size: 1.6rem;
+      }
+      .vwrap {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 76%;
+        aspect-ratio: 1;
+        z-index: 1;
+        transform: translateX(-24%) scale(0.9);
+        opacity: 0.4;
+        transition:
+          transform 0.9s 0.2s cubic-bezier(0.2, 1.15, 0.3, 1),
+          opacity 0.5s 0.2s;
+      }
+      .player.show .vwrap {
+        transform: none;
+        opacity: 1;
+      }
+      .vinyl {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background:
+          conic-gradient(
+            rgba(255, 255, 255, 0.16),
+            transparent 18%,
+            transparent 50%,
+            rgba(255, 255, 255, 0.16) 68%,
+            transparent 85%
+          ),
+          repeating-radial-gradient(circle, #0f1211 0 2px, #1d2220 2px 4px);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+        animation: spin 2.4s linear infinite;
+        animation-play-state: paused;
+      }
+      .vinyl.on {
+        animation-play-state: running;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .vlabel {
+        position: absolute;
+        inset: 32%;
+        border-radius: 50%;
+        background: var(--coral);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cream);
+        font-family: var(--mono);
+        font-size: 0.55rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-align: center;
+        padding: 6px;
+        line-height: 1.2;
+      }
+      .vlabel::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 12%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--cream);
+        transform: translate(-50%, -50%);
+      }
+      .vlabel span {
+        position: absolute;
+        top: 14%;
+        left: 10%;
+        right: 10%;
+      }
+      .arm {
+        position: absolute;
+        right: 3%;
+        top: 2%;
+        width: 7px;
+        height: 52%;
+        z-index: 3;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #b9cbc8, #7e9894);
+        transform-origin: 50% 8px;
+        transform: rotate(-30deg);
+        transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      }
+      .arm::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 50%;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #9fb6b2;
+        border: 3px solid #7e9894;
+        transform: translateX(-50%);
+      }
+      .arm::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: -4px;
+        width: 15px;
+        height: 20px;
+        border-radius: 3px;
+        background: var(--ink);
+      }
+      .arm.on {
+        transform: rotate(13deg);
+      }
+      .pl-meta h3 {
+        font-family: var(--script);
+        font-size: 2rem;
+        color: var(--teal);
+      }
+      .pl-meta p {
+        color: var(--muted);
+      }
+      .pbar {
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .pbar > div {
+        height: 100%;
+        width: 0;
+        background: var(--coral);
+      }
+      .pl-ctrl {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .pl-note {
+        font-size: 0.85rem;
+        color: var(--muted);
+        max-width: 34ch;
+      }
+      .pl-yt {
+        font-size: 0.85rem;
+        color: var(--teal);
+        font-weight: 700;
+      }
+
+      .songs {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #songs {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .song .st {
+        font-weight: 700;
+        display: block;
+      }
+      .song .sa {
+        color: var(--muted);
+        font-size: 0.9rem;
+        display: block;
+      }
+      .song {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--mint);
+        border-radius: 14px;
+        padding: 12px 16px;
+      }
+      .song .disc {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          var(--cream) 0 18%,
+          var(--teal) 20% 100%
+        );
+      }
+      .song .t {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .song a {
+        color: var(--teal);
+        font-weight: 700;
+      }
+
+      /* scene 3: greeting card */
+      .hint {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .gcard {
+        position: relative;
+        width: min(72vw, 300px);
+        aspect-ratio: 3/4;
+        perspective: 1400px;
+        cursor: pointer;
+        transition: transform 1s;
+      }
+      @media (min-width: 760px) {
+        .gcard.open {
+          transform: translateX(50%);
+        }
+      }
+      .inside {
+        position: absolute;
+        inset: 0;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 6px 16px 16px 6px;
+        box-shadow: 0 14px 36px rgba(22, 48, 45, 0.14);
+        padding: 26px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        justify-content: center;
+      }
+      .inside h3 {
+        font-family: var(--script);
+        font-size: 2rem;
+        color: var(--teal);
+      }
+      .inside ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .cover {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        transform-origin: left center;
+        transition: transform 1.1s cubic-bezier(0.5, 0.1, 0.2, 1);
+      }
+      .gcard.open .cover {
+        transform: rotateY(-165deg);
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 6px 16px 16px 6px;
+        overflow: hidden;
+      }
+      .face.f {
+        background: var(--mint);
+        border: 1px solid var(--line);
+        box-shadow: 0 14px 36px rgba(22, 48, 45, 0.18);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 15%;
+        text-align: center;
+      }
+      .face.f .script {
+        font-size: 2.3rem;
+        color: var(--teal);
+      }
+      .face.f .m {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 2.8rem;
+        line-height: 1;
+        color: var(--coral);
+        letter-spacing: -0.02em;
+      }
+      .face.f canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .face.b {
+        transform: rotateY(180deg);
+        background: var(--paper);
+        border: 1px solid var(--line);
+      }
+
+      /* scene 4: album */
+      .bookwrap {
+        --w: min(42vw, 300px);
+        --c1: #1b6b62;
+        --c2: #134f48;
+        --cink: #faf7de;
+        --cline: rgba(250, 247, 222, 0.55);
+        --pg: var(--paper);
+        --pline: var(--line);
+        --cap: var(--teal);
+        --sub: var(--muted);
+        --capfont: var(--script);
+        --capsize: 1.15rem;
+        --capcase: none;
+        --capls: 0;
+        --rad: 10px;
+        --ttl-font: var(--script);
+        --ttl-case: none;
+        --ttl-track: 0;
+        --ttl-size: clamp(1.8rem, 5vw, 2.5rem);
+        --photo-border: none;
+        --photo-rad: 3px;
+        position: relative;
+        width: calc(var(--w) * 2);
+        height: calc(var(--w) * 4 / 3);
+        margin-block: 8px 18px;
+      }
+      /* extra albums: warm sunflower book */
+      .bookwrap.t-sun {
+        --c1: #c2492f;
+        --c2: #8f3320;
+        --cink: #fffdf3;
+        --cline: rgba(255, 253, 243, 0.6);
+        --pg: #fff6ea;
+        --pline: #f0d2bd;
+        --cap: #a8402a;
+        --sub: #8a5a48;
+        --rad: 14px;
+      }
+      .book {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: var(--w);
+        height: 100%;
+        transform: translateX(calc(var(--w) / -2));
+        transition: transform 0.9s cubic-bezier(0.5, 0.1, 0.2, 1) var(--bd, 0ms);
+      }
+      .book.open {
+        transform: none;
+      }
+      .book::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -16px;
+        height: 18px;
+        z-index: -1;
+        background: radial-gradient(
+          closest-side,
+          rgba(22, 48, 45, 0.3),
+          transparent
+        );
+        filter: blur(3px);
+        transition: left 0.9s cubic-bezier(0.5, 0.1, 0.2, 1) var(--bd, 0ms);
+      }
+      .book.open::after {
+        left: -100%;
+      }
+      .leaf {
+        position: absolute;
+        inset: 0;
+        transform-origin: left center;
+        transform: perspective(1800px) rotateY(0deg);
+        transform-style: preserve-3d;
+        transition:
+          transform 1s cubic-bezier(0.5, 0.1, 0.2, 1),
+          z-index 0s 0.5s;
+        cursor: pointer;
+      }
+      .leaf.flipped {
+        transform: perspective(1800px) rotateY(-180deg);
+      }
+      .side {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border: 1px solid var(--pline);
+      }
+      .side.front {
+        border-radius: 2px var(--rad) var(--rad) 2px;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0) 10%),
+          var(--pg);
+      }
+      .side.back {
+        transform: rotateY(180deg);
+        border-radius: var(--rad) 2px 2px var(--rad);
+        background:
+          linear-gradient(270deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0) 10%),
+          var(--pg);
+      }
+      .side.cvside {
+        background: var(--c1);
+        border-color: var(--c2);
+        box-shadow: 0 10px 24px rgba(22, 48, 45, 0.3);
+      }
+      .pg {
+        position: absolute;
+        inset: 0;
+        padding: clamp(10px, 3vw, 22px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        justify-content: center;
+        min-width: 0;
+      }
+      .dedic {
+        align-items: center;
+        text-align: center;
+      }
+      .dedic .eyebrow {
+        color: var(--sub);
+      }
+      .ded-name {
+        font-family: var(--ttl-font);
+        text-transform: var(--ttl-case);
+        letter-spacing: var(--ttl-track);
+        font-weight: 700;
+        line-height: 1.05;
+        font-size: clamp(1.5rem, 4.6vw, 2.2rem);
+        color: var(--cap);
+      }
+      .ded-sub {
+        color: var(--sub);
+        font-size: 0.85rem;
+      }
+      .cvfront {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, var(--c1), var(--c2));
+        color: var(--cink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 14% 12px 0;
+        text-align: center;
+      }
+      .cvfront::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1.5px solid var(--cline);
+        border-radius: 2px var(--rad) var(--rad) 2px;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .cv-eyebrow,
+      .cv-names {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+      .cv-title {
+        font-family: var(--ttl-font);
+        font-weight: 800;
+        line-height: 1.05;
+        text-transform: var(--ttl-case);
+        letter-spacing: var(--ttl-track);
+        font-size: var(--ttl-size);
+        text-wrap: balance;
+      }
+      .bookwrap.t-us .cv-title,
+      .bookwrap.t-sun .cv-title {
+        font-weight: 700;
+      }
+      .cv-art {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 56%;
+      }
+      .endpage {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: 2px var(--rad) var(--rad) 2px;
+        background: linear-gradient(160deg, var(--c1), var(--c2));
+        color: var(--cink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+        padding: 12px;
+      }
+      .end-t {
+        font-family: var(--ttl-font);
+        text-transform: var(--ttl-case);
+        letter-spacing: var(--ttl-track);
+        font-weight: 700;
+        font-size: 2rem;
+        line-height: 1.05;
+      }
+      .endbtn {
+        margin-top: 8px;
+        border-color: var(--cink);
+        color: var(--cink);
+        background: transparent;
+        padding: 7px 14px;
+        font-size: 0.85rem;
+      }
+      .endbtn:hover {
+        background: var(--cink);
+        color: var(--c2);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .book,
+        .book::after,
+        .leaf {
+          transition-duration: 0.01s !important;
+          transition-delay: 0s !important;
+        }
+      }
+      .photo {
+        flex: 1;
+        min-height: 0;
+        border-radius: var(--photo-rad, 3px);
+        border: var(--photo-border, none);
+        overflow: hidden;
+        background: var(--mint);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: center;
+        padding: 6px;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .photo.p0 {
+        background: linear-gradient(
+          140deg,
+          var(--mint),
+          var(--cream) 60%,
+          #f6c9b8
+        );
+      }
+      .photo.p1 {
+        background: linear-gradient(
+          200deg,
+          #bfe7df,
+          var(--mint) 55%,
+          var(--cream)
+        );
+      }
+      .photo.p2 {
+        background: linear-gradient(20deg, var(--cream), #cfede8 60%, #f2b5a2);
+      }
+      .photo.p3 {
+        background: linear-gradient(
+          160deg,
+          #f6c9b8,
+          var(--cream) 50%,
+          var(--mint)
+        );
+      }
+      .cap {
+        font-family: var(--capfont, var(--script));
+        font-size: var(--capsize, 1.15rem);
+        text-transform: var(--capcase, none);
+        letter-spacing: var(--capls, 0);
+        text-align: center;
+        color: var(--cap, var(--teal));
+        overflow-wrap: anywhere;
+      }
+      .ctrls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .tab {
+        border: 1px solid var(--ink);
+        background: var(--paper);
+        border-radius: 999px;
+        padding: 6px 16px;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .tab:hover {
+        background: var(--mint);
+      }
+      .tab[aria-selected="true"] {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: var(--cream);
+      }
+      .newalb {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .newalb input {
+        font: inherit;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--ink);
+        min-width: 0;
+        width: 190px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .add {
+        position: relative;
+        display: inline-block;
+      }
+      .add input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .add:focus-within {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+        border-radius: 999px;
+      }
+
+      /* scene 5: envelope */
+      .stack {
+        display: grid;
+        place-items: center;
+        width: 100%;
+      }
+      .stack > * {
+        grid-area: 1/1;
+      }
+      .env {
+        position: relative;
+        width: min(86vw, 420px);
+        aspect-ratio: 3/2;
+        cursor: pointer;
+        transition:
+          opacity 0.6s,
+          transform 0.6s;
+        margin-top: 70px;
+      }
+      .env .back {
+        position: absolute;
+        inset: 0;
+        background: #cbeae4;
+        border-radius: 6px;
+        box-shadow: 0 14px 36px rgba(22, 48, 45, 0.18);
+      }
+      .env .in {
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        top: 8%;
+        bottom: 8%;
+        background: var(--paper);
+        border-radius: 4px;
+        z-index: 1;
+        transition: transform 0.9s 0.35s;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 10%;
+        font-family: var(--script);
+        font-size: 1.6rem;
+        color: var(--teal);
+      }
+      .env.open .in {
+        transform: translateY(-42%);
+      }
+      .env .front {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(180deg, #e4f8f5, #d3eee9);
+        clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+        border-radius: 6px;
+      }
+      .env .flap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 56%;
+        z-index: 3;
+        background: #bfe3dc;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top center;
+        transition:
+          transform 0.7s,
+          z-index 0s;
+      }
+      .env.open .flap {
+        transform: rotateX(180deg);
+        z-index: 0;
+        transition:
+          transform 0.7s,
+          z-index 0s 0.3s;
+      }
+      .seal {
+        position: absolute;
+        left: 50%;
+        top: 56%;
+        z-index: 4;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: var(--coral);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(22, 48, 45, 0.3);
+        transition: opacity 0.4s;
+      }
+      .env.open .seal {
+        opacity: 0;
+      }
+      .sheet {
+        width: min(100%, 520px);
+        padding: clamp(24px, 5vw, 44px);
+        opacity: 0;
+        transform: translateY(24px) scale(0.94);
+        pointer-events: none;
+        transition:
+          opacity 0.7s,
+          transform 0.7s;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .sheet h3 {
+        font-family: var(--script);
+        font-size: 2.2rem;
+        color: var(--teal);
+      }
+      .sheet p {
+        color: var(--ink);
+      }
+      .sheet .sign {
+        font-family: var(--script);
+        font-size: 1.6rem;
+        color: var(--teal);
+        margin-top: 6px;
+      }
+      .s5.reading .env {
+        opacity: 0;
+        transform: translateY(40px) scale(0.92);
+        pointer-events: none;
+      }
+      .s5.reading .sheet {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      /* scene 6: our dreams */
+      .dreams-page .inner {
+        max-width: 900px;
+        gap: 18px;
+      }
+      .dreams-title {
+        text-align: center;
+        font-family: var(--display);
+        font-size: clamp(2rem, 6vw, 3.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+      .dreams-intro {
+        max-width: 620px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .dream-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .dream-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 26px rgba(22, 48, 45, 0.08);
+      }
+      .dream-card .emoji {
+        font-size: 1.7rem;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .dream-card h3 {
+        font-family: var(--display);
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+      }
+      .dream-card p {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .dream-promise {
+        width: 100%;
+        padding: 22px;
+        text-align: center;
+        background: var(--mint);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .dream-promise .script {
+        color: var(--teal);
+        font-size: clamp(1.5rem, 4vw, 2rem);
+      }
+      @media (max-width: 560px) {
+        .dream-grid {
+          grid-template-columns: 1fr;
+        }
+        .dream-card {
+          padding: 16px;
+        }
+      }
+
+      /* scene 7: message for her */
+      .msg-page .inner {
+        max-width: 640px;
+      }
+      .msg {
+        width: 100%;
+        padding: clamp(24px, 5vw, 46px);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .msg p {
+        line-height: 1.75;
+      }
+      .msg-title {
+        font-family: var(--script);
+        font-size: clamp(2.3rem, 7vw, 3.4rem);
+        color: var(--teal);
+        line-height: 1.05;
+      }
+      .msg-date {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
+        padding: 14px 18px;
+        background: var(--mint);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .msg-date .eyebrow {
+        flex-basis: 100%;
+      }
+      .msg-date strong {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(1.2rem, 4vw, 1.6rem);
+        color: var(--coral);
+      }
+      .msg-count {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .msg p.msg-sign {
+        font-family: var(--script);
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--teal);
+        line-height: 1.2;
+        margin-top: 6px;
+      }
+
+      /* scene 8: finale */
+      .s6 {
+        background: radial-gradient(
+          70% 70% at 50% 45%,
+          #16403a,
+          var(--night) 70%
+        );
+      }
+      .cubes {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        perspective: 900px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .s6 .inner {
+        position: relative;
+        z-index: 2;
+      }
+      .cube {
+        position: absolute;
+        top: 0;
+        width: var(--s);
+        height: var(--s);
+        transform-style: preserve-3d;
+        animation: rise var(--d) linear var(--dl) infinite;
+      }
+      .cube i {
+        position: absolute;
+        inset: 0;
+        background-color: #e0f7f4;
+        background-size: cover;
+        background-position: center;
+        border: 2px solid rgba(250, 247, 222, 0.9);
+        opacity: 0.92;
+      }
+      .cube i:nth-child(1) {
+        transform: translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(2) {
+        transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(3) {
+        transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(4) {
+        transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(5) {
+        transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+      }
+      .cube i:nth-child(6) {
+        transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(105vh) rotateX(0) rotateY(0);
+        }
+        to {
+          transform: translateY(-25vh) rotateX(300deg) rotateY(520deg);
+        }
+      }
+      .glow {
+        position: relative;
+        text-align: center;
+        color: #fff8e1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+      .glow .big {
+        font-family: var(--script);
+        font-weight: 700;
+        font-size: clamp(2.6rem, 11vw, 6.5rem);
+        line-height: 1;
+        text-shadow:
+          0 0 6px var(--glow),
+          0 0 26px #3cc7b4,
+          0 0 60px #1b9e8e;
+      }
+      .glow .who {
+        font-family: var(--script);
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+        text-shadow: 0 0 14px #3cc7b4;
+      }
+      .glow .eyebrow {
+        color: var(--glow);
+      }
+      .glow .btn {
+        color: #fff8e1;
+        border-color: #fff8e1;
+        margin-top: 10px;
+      }
+      .glow .btn:hover {
+        background: #fff8e1;
+        color: var(--night);
+      }
+
+      /* chrome */
+      .top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+        padding: 14px max(16px, env(safe-area-inset-right, 0px)) 0
+          max(16px, env(safe-area-inset-left, 0px));
+      }
+      .top > * {
+        pointer-events: auto;
+      }
+      .brand {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .app[data-scene="8"] .brand {
+        color: var(--glow);
+      }
+      .app[data-scene="0"] .brand {
+        opacity: 0;
+      }
+      .gear {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--ink);
+        background: var(--paper);
+        color: var(--ink);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px 16px;
+      }
+      .nav[hidden] {
+        display: none;
+      }
+      .arrow {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid var(--ink);
+        background: var(--paper);
+        cursor: pointer;
+        font-size: 1.1rem;
+        line-height: 1;
+      }
+      .arrow:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .dots {
+        display: flex;
+        gap: 4px;
+      }
+      .dot {
+        width: 24px;
+        height: 24px;
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dot::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--line);
+        border: 1px solid var(--muted);
+        transition:
+          transform 0.3s,
+          background 0.3s;
+      }
+      .dot[aria-current="true"]::before {
+        background: var(--coral);
+        border-color: var(--coral);
+        transform: scale(1.35);
+      }
+      .settings {
+        position: absolute;
+        z-index: 30;
+        top: 62px;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        width: min(360px, calc(100% - 32px));
+        max-height: calc(100% - 140px);
+        overflow: auto;
+        padding: 18px;
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .settings.open {
+        display: flex;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .field label {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .field textarea {
+        font: inherit;
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--cream);
+        color: var(--ink);
+        width: 100%;
+        resize: vertical;
+      }
+      .field input {
+        font: inherit;
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--cream);
+        color: var(--ink);
+        width: 100%;
+      }
+      .settings .note-s {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cover,
+        .gcard,
+        .env .in,
+        .env .flap,
+        .scene {
+          transition-duration: 0.01s !important;
+        }
+        .cube,
+        .tap::before,
+        .vinyl {
+          animation: none;
+        }
+        .vwrap,
+        .pl-card,
+        .arm {
+          transition-duration: 0.01s !important;
+        }
+        .cube {
+          transform: translateY(40vh) rotateX(30deg) rotateY(30deg);
+        }
+      }
+    </style>
+
+    <div class="app" id="app" data-scene="0">
+      <canvas id="decor" aria-hidden="true"></canvas>
+
+      <!-- 0 · bloom -->
+      <section
+        class="scene s0 active"
+        id="sc0"
+        aria-label="Tap the flowers to start"
+      >
+        <canvas id="bloom" aria-hidden="true"></canvas>
+        <span class="for" id="forTag">For <span data-b>Sam</span></span>
+        <button class="tap" id="tapBtn" type="button">Tap to bloom</button>
+      </section>
+
+      <!-- 1 · note -->
+      <section class="scene s1" id="sc1" aria-label="A note">
+        <div class="inner">
+          <div class="pair">
+            <article class="paper note">
+              <p class="eyebrow">For <span data-b>Corea</span></p>
+              <h2>Happy 1 Month</h2>
+              <p class="txt" id="noteText">
+                A month ago a hello turned into the best part of my days. I made
+                you this little gift with a card, photos and a letter, so you
+                can open it whenever you miss me.
+              </p>
+              <p class="txt">Tap through it slowly.</p>
+            </article>
+            <div class="paper bouq">
+              <canvas
+                id="bq"
+                aria-label="A bouquet of flowers"
+                role="img"
+              ></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · our month -->
+      <section class="scene s2" id="sc2" aria-label="Our month together">
+        <div class="inner">
+          <p class="eyebrow">Together since <span id="sinceText">—</span></p>
+          <div class="paper us">
+            <div class="clock" role="timer" aria-label="Time together">
+              <div class="cell">
+                <span class="num" id="cMo">0</span
+                ><span class="unit">Months</span>
+              </div>
+              <div class="cell">
+                <span class="num" id="cD">0</span><span class="unit">Days</span>
+              </div>
+              <div class="cell">
+                <span class="num" id="cH">00</span
+                ><span class="unit">Hours</span>
+              </div>
+              <div class="cell">
+                <span class="num" id="cMin">00</span
+                ><span class="unit">Minutes</span>
+              </div>
+              <div class="cell">
+                <span class="num" id="cS">00</span
+                ><span class="unit">Seconds</span>
+              </div>
+            </div>
+            <p class="next" id="next"></p>
+            <div class="meet">
+              <span class="eyebrow">Until we meet</span>
+              <div class="big" id="meetBig">—</div>
+              <p class="when" id="meetNote"></p>
+            </div>
+            <div class="songs">
+              <span class="eyebrow">Our songs</span>
+              <div id="songs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · greeting card -->
+      <section class="scene s3" id="sc3" aria-label="Greeting card">
+        <div class="inner">
+          <div
+            class="gcard"
+            id="gcard"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Open the card"
+          >
+            <div class="inside">
+              <h3>For <span data-b>Corea</span></h3>
+              <ul>
+                <li>You make a screen feel like a living room.</li>
+                <li>You remember the small things I say once.</li>
+                <li>You make waiting feel worth it.</li>
+              </ul>
+              <p class="script" style="font-size: 1.4rem; color: var(--coral)">
+                Love, <span data-a>Kongkea</span>
+              </p>
+            </div>
+            <div class="cover">
+              <div class="face f">
+                <span class="script">Happy</span><span class="m">1 Month</span>
+                <canvas id="cardArt" aria-hidden="true"></canvas>
+              </div>
+              <div class="face b"></div>
+            </div>
+          </div>
+          <p class="hint" id="cardHint">Tap the card to open</p>
+        </div>
+      </section>
+
+      <!-- 4 · album -->
+      <section class="scene s4" id="sc4" aria-label="Photo album">
+        <div class="inner">
+          <p class="eyebrow">Our albums</p>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Albums"></div>
+          <div class="bookwrap" id="bookwrap" aria-label="Photo album">
+            <div class="book" id="book"></div>
+          </div>
+          <div class="ctrls">
+            <button class="btn" id="aPrev" type="button">‹ Back</button>
+            <span class="hint" id="aCount" aria-live="polite">Tap to open</span>
+            <button class="btn" id="aNext" type="button">Next ›</button>
+          </div>
+          <label class="btn add"
+            ><input type="file" id="file" accept="image/*" multiple />Add photos
+            to this album</label
+          >
+          <form class="newalb" id="newAlb">
+            <label class="sr" for="albName">New album name</label>
+            <input id="albName" maxlength="24" placeholder="New album name" />
+            <button class="btn" type="submit">Create album</button>
+          </form>
+          <p class="hint">
+            Photos and new albums stay in your browser for this visit
+          </p>
+        </div>
+      </section>
+
+      <!-- 5 · envelope -->
+      <section class="scene s5" id="sc5" aria-label="A letter">
+        <div class="inner">
+          <div class="stack">
+            <div
+              class="env"
+              id="env"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-label="Open the envelope"
+            >
+              <div class="back"></div>
+              <div class="in">
+                For <span data-b style="margin-left: 0.3em">Corea</span>
+              </div>
+              <div class="front"></div>
+              <div class="flap"></div>
+              <div class="seal" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FAF7DE">
+                  <path
+                    d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 5.6 3.4C14 6.1 15.600 5 17.600 5 21 5 23.100 8.400 21.600 11.800 19.500 16.400 12 21 12 21z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <article class="paper sheet" id="sheet" aria-label="Letter">
+              <h3>Dear <span data-b>Corea</span>,</h3>
+              <p>
+                A month ago I didn't know the sound of your laugh. Now it is the
+                first thing I wait for each day.
+              </p>
+              <p>
+                We haven't stood in the same room yet, and still you feel close.
+                Thank you for the long messages, the late calls and the patience
+                that comes with a distance like ours.
+              </p>
+              <p>
+                I can't wait to see you in person. Until then, happy one month.
+              </p>
+              <p class="sign">Yours, <span data-a>Kongkea</span></p>
+              <button
+                class="btn"
+                id="closeLetter"
+                type="button"
+                style="align-self: flex-start"
+              >
+                Fold it back
+              </button>
+            </article>
+          </div>
+          <p class="hint" id="envHint">Tap the envelope to open</p>
+        </div>
+      </section>
+
+      <!-- 6 · our dreams and plans -->
+      <section
+        class="scene dreams-page"
+        id="scDreams"
+        aria-label="Our dreams and plans"
+      >
+        <div class="inner">
+          <p class="eyebrow">A little future, made for us</p>
+          <h2 class="dreams-title">Our Dreams &amp; Plans</h2>
+          <p class="dreams-intro">
+            There are so many little moments waiting for us. We don't need to
+            rush — one step, one memory, and one dream at a time.
+          </p>
+          <div class="dream-grid">
+            <article class="dream-card">
+              <span class="emoji" aria-hidden="true">✈️</span>
+              <h3>Explore somewhere new</h3>
+              <p>
+                Choose a place we've both dreamed of visiting and make our first
+                adventure together.
+              </p>
+            </article>
+            <article class="dream-card">
+              <span class="emoji" aria-hidden="true">☕</span>
+              <h3>Simple days together</h3>
+              <p>
+                Share breakfast, go for little walks, laugh over silly things,
+                and enjoy the ordinary days.
+              </p>
+            </article>
+            <article class="dream-card">
+              <span class="emoji" aria-hidden="true">📸</span>
+              <h3>Collect our memories</h3>
+              <p>
+                Take photos, keep tiny souvenirs, and fill an album with stories
+                that belong to us.
+              </p>
+            </article>
+            <article class="dream-card">
+              <span class="emoji" aria-hidden="true">🏡</span>
+              <h3>Build a peaceful future</h3>
+              <p>
+                Keep growing together, support each other's goals, and create a
+                place that feels like home.
+              </p>
+            </article>
+          </div>
+          <div class="dream-promise">
+            <p class="eyebrow">Our little promise</p>
+            <p class="script">
+              “One day at a time, one dream at a time — together.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · message for her -->
+      <section class="scene msg-page" id="scMsg" aria-label="A message for you">
+        <div class="inner">
+          <article class="paper msg">
+            <p class="eyebrow">
+              From <span data-a>Kongkea</span>, to <span data-b>Corea</span>
+            </p>
+            <h2 class="msg-title">A message for you</h2>
+            <p>My dear <span data-b>Corea</span>,</p>
+            <p>
+              I wanted one page with only words and nothing moving, so you can
+              read it slowly, as many times as you like.
+            </p>
+            <p>
+              Since <b data-startdate>9 November 2026</b> you have turned a
+              screen into my favorite place to be. Your messages, your laugh,
+              the quiet minutes in our calls, even the games we play together on
+              Roblox and Mobile Legends make my ordinary days feel lighter.
+            </p>
+            <p>
+              I know the distance is not easy. Some days I wish I could just
+              knock on your door and say hello. But I would rather wait for you
+              than be anywhere else without you.
+            </p>
+            <div class="msg-date">
+              <span class="eyebrow">The day I'm waiting for</span>
+              <strong data-meetdate>9 November 2027</strong>
+              <span class="msg-count" id="msgCount"></span>
+            </div>
+            <p>
+              On that day I want to see you with my own eyes, say all of this to
+              your face, and finally stand next to you instead of next to a
+              screen.
+            </p>
+            <p>
+              Until then I promise to keep showing up: to listen, to be honest,
+              to cheer for you, and to make you smile, even when I am being
+              silly.
+            </p>
+            <p>Thank you for choosing me, <span data-b>Corea</span>.</p>
+            <p class="msg-sign">
+              Always yours,<br /><span data-a>Kongkea</span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8 · finale -->
+      <section class="scene s6" id="sc6" aria-label="Finale">
+        <div class="cubes" id="cubes" aria-hidden="true"></div>
+        <div class="inner">
+          <div class="glow">
+            <span class="eyebrow">Month one</span>
+            <div class="big">Happy 1 Month</div>
+            <div class="who">
+              <span data-a>Kongkea</span> &amp; <span data-b>Corea</span>
+            </div>
+            <p class="eyebrow" id="fMeet"></p>
+            <button class="btn" id="replay" type="button">
+              Watch it bloom again
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div
+        class="player"
+        id="player"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="plTitle"
+      >
+        <div class="paper pl-card" id="plCard">
+          <button
+            class="pl-close"
+            id="plClose"
+            type="button"
+            aria-label="Close the record player"
+          >
+            ×
+          </button>
+          <div class="deck" aria-hidden="true">
+            <div class="vwrap">
+              <div class="vinyl" id="vinyl">
+                <div class="vlabel"><span id="plLabel">My Love</span></div>
+              </div>
+            </div>
+            <div class="sleeve">
+              <span class="script" id="plSleeve">Our song</span>
+            </div>
+            <div class="arm" id="arm"></div>
+          </div>
+          <div class="pl-meta">
+            <h3 id="plTitle">My Love</h3>
+            <p id="plArtist">Westlife</p>
+          </div>
+          <div class="pbar" id="plBar" hidden><div id="plFill"></div></div>
+          <div class="pl-ctrl">
+            <button class="btn solid" id="plPlay" type="button">Play</button>
+          </div>
+          <p class="pl-note" id="plNote"></p>
+          <a class="pl-yt" id="plYt" href="#" target="_blank" rel="noopener"
+            >Open on YouTube</a
+          >
+        </div>
+      </div>
+      <audio id="aud" preload="none"></audio>
+
+      <div class="top">
+        <span class="brand">Our Story</span>
+        <button
+          class="gear"
+          id="gear"
+          type="button"
+          aria-label="Edit names and dates"
+          aria-expanded="false"
+          aria-controls="settings"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+            <circle cx="16" cy="7" r="2" />
+            <circle cx="8" cy="17" r="2" />
+          </svg>
+        </button>
+      </div>
+
+      <form class="paper settings" id="settings">
+        <div class="field">
+          <label for="inA">First name</label><input id="inA" maxlength="24" />
+        </div>
+        <div class="field">
+          <label for="inB">Second name</label><input id="inB" maxlength="24" />
+        </div>
+        <div class="field">
+          <label for="inDate">Day we got together</label
+          ><input id="inDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="inMeet">Day we meet (optional)</label
+          ><input id="inMeet" type="date" />
+        </div>
+        <div class="field">
+          <label for="inSongs">Our songs (one per line)</label
+          ><textarea
+            id="inSongs"
+            rows="3"
+            placeholder="Artist - Title"
+          ></textarea>
+        </div>
+        <p class="note-s">
+          Saved in this browser. Leave the meeting day empty if it isn't
+          decided.
+        </p>
+        <button class="btn solid" type="submit">Save</button>
+      </form>
+
+      <nav class="nav" id="nav" aria-label="Scenes" hidden>
+        <button
+          class="arrow"
+          id="prev"
+          type="button"
+          aria-label="Previous scene"
+        >
+          ‹
+        </button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow" id="next2" type="button" aria-label="Next scene">
+          ›
+        </button>
+      </nav>
+    </div>
+
+    <script>
+      (function () {
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        function pad(n) {
+          return String(n).padStart(2, "0");
+        }
+        function iso(d) {
+          return (
+            d.getFullYear() +
+            "-" +
+            pad(d.getMonth() + 1) +
+            "-" +
+            pad(d.getDate())
+          );
+        }
+        function parseDate(v) {
+          var p = v.split("-");
+          return new Date(+p[0], +p[1] - 1, +p[2]);
+        }
+        var TAU = 6.2832,
+          dpr = Math.min(2, window.devicePixelRatio || 1);
+        var reduce =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- settings ---------- */
+        var m0 = new Date();
+        m0.setMonth(m0.getMonth() - 1);
+        var DEF = {
+          a: "Kongkea",
+          b: "Corea",
+          date: "2026-11-09",
+          meet: "2027-11-09",
+          songs: [
+            "Westlife - My Love",
+            "Shane Filan - Beautiful In White",
+            "Michael Learns To Rock - Take Me To Your Heart",
+            "Elvis Presley - Can't Help Falling in Love",
+            "Elliot James Reay - I Think They Call This Love",
+            "Ruth B. - Dandelions",
+            "Stephen Sanchez - Until I Found You",
+          ],
+        };
+        var cfg = Object.assign({}, DEF);
+        try {
+          var sv = localStorage.getItem("our-story-v3");
+          if (sv) cfg = Object.assign(cfg, JSON.parse(sv));
+        } catch (e) {}
+        cfg.date = "2026-11-09";
+        DEF.songs.forEach(function (s) {
+          if (!cfg.songs) cfg.songs = [];
+          if (cfg.songs.indexOf(s) === -1) cfg.songs.push(s);
+        });
+        function applyText() {
+          Array.prototype.forEach.call(
+            document.querySelectorAll("[data-a]"),
+            function (e) {
+              e.textContent = cfg.a;
+            },
+          );
+          Array.prototype.forEach.call(
+            document.querySelectorAll("[data-b]"),
+            function (e) {
+              e.textContent = cfg.b;
+            },
+          );
+          $("sinceText").textContent = parseDate(cfg.date).toLocaleDateString(
+            undefined,
+            { year: "numeric", month: "long", day: "numeric" },
+          );
+          renderSongs();
+          renderMsg();
+        }
+        function renderMsg() {
+          var fmt = function (v) {
+            return parseDate(v).toLocaleDateString(undefined, {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            });
+          };
+          Array.prototype.forEach.call(
+            document.querySelectorAll("[data-startdate]"),
+            function (e) {
+              e.textContent = fmt(cfg.date);
+            },
+          );
+          Array.prototype.forEach.call(
+            document.querySelectorAll("[data-meetdate]"),
+            function (e) {
+              e.textContent = cfg.meet ? fmt(cfg.meet) : "the day we meet";
+            },
+          );
+          var mc = $("msgCount");
+          if (!cfg.meet) {
+            mc.textContent = "";
+            return;
+          }
+          var diff = parseDate(cfg.meet) - new Date(),
+            days = Math.floor(diff / 864e5);
+          mc.textContent =
+            diff <= 0
+              ? "We met!"
+              : days === 0
+                ? "Less than a day to go"
+                : days + " day" + (days === 1 ? "" : "s") + " to go";
+        }
+        function renderSongs() {
+          var box = $("songs");
+          box.innerHTML = "";
+          var list = (cfg.songs || []).filter(Boolean);
+          if (!list.length) {
+            var e = document.createElement("p");
+            e.className = "next";
+            e.textContent = "Add your songs in settings.";
+            box.appendChild(e);
+            return;
+          }
+          list.forEach(function (s) {
+            var i = s.indexOf(" - "),
+              artist = i > 0 ? s.slice(0, i) : "",
+              title = i > 0 ? s.slice(i + 3) : s;
+            var row = document.createElement("div");
+            row.className = "song";
+            var disc = document.createElement("span");
+            disc.className = "disc";
+            disc.setAttribute("aria-hidden", "true");
+            var t = document.createElement("div");
+            t.className = "t";
+            var st = document.createElement("span");
+            st.className = "st";
+            st.textContent = title;
+            t.appendChild(st);
+            if (artist) {
+              var sa = document.createElement("span");
+              sa.className = "sa";
+              sa.textContent = artist;
+              t.appendChild(sa);
+            }
+            var acts = document.createElement("div");
+            acts.className = "acts";
+            var pb = document.createElement("button");
+            pb.type = "button";
+            pb.className = "btn solid sm";
+            pb.textContent = "▶ Play";
+            pb.setAttribute("aria-label", "Play " + s);
+            pb.addEventListener("click", function () {
+              openPlayer(s);
+            });
+            var a = document.createElement("a");
+            a.textContent = "YouTube";
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.href =
+              "https://www.youtube.com/results?search_query=" +
+              encodeURIComponent(s);
+            a.setAttribute("aria-label", "Open " + s + " on YouTube");
+            acts.appendChild(pb);
+            acts.appendChild(a);
+            row.appendChild(disc);
+            row.appendChild(t);
+            row.appendChild(acts);
+            box.appendChild(row);
+          });
+        }
+
+        /* ---------- counters ---------- */
+        function tick() {
+          var start = parseDate(cfg.date),
+            now = new Date();
+          if (start > now) start = now;
+          var y = now.getFullYear() - start.getFullYear(),
+            m = now.getMonth() - start.getMonth(),
+            d = now.getDate() - start.getDate();
+          if (d < 0) {
+            m--;
+            d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          }
+          if (m < 0) {
+            y--;
+            m += 12;
+          }
+          var total = y * 12 + m;
+          $("cMo").textContent = total;
+          $("cD").textContent = d;
+          $("cH").textContent = pad(now.getHours());
+          $("cMin").textContent = pad(now.getMinutes());
+          $("cS").textContent = pad(now.getSeconds());
+          var today = new Date(
+              now.getFullYear(),
+              now.getMonth(),
+              now.getDate(),
+            ),
+            sd = parseDate(cfg.date),
+            k = total + 1;
+          var nx = new Date(sd.getFullYear(), sd.getMonth() + k, sd.getDate());
+          if (nx.getDate() !== sd.getDate())
+            nx = new Date(sd.getFullYear(), sd.getMonth() + k + 1, 0);
+          var days = Math.round((nx - today) / 86400000);
+          $("next").innerHTML =
+            total > 0 && d === 0
+              ? "<b>Happy " +
+                (total === 1 ? "one-month" : total + "-month") +
+                " anniversary!</b>"
+              : "Month <b>" +
+                k +
+                "</b> is in <b>" +
+                days +
+                "</b> day" +
+                (days === 1 ? "" : "s") +
+                ".";
+          var big = $("meetBig"),
+            note = $("meetNote"),
+            fm = $("fMeet");
+          if (!cfg.meet) {
+            big.textContent = "Date not set yet";
+            note.textContent =
+              "Add the day in settings and the countdown starts here.";
+            fm.textContent = "See you soon";
+          } else {
+            var mt = parseDate(cfg.meet),
+              diff = mt - now;
+            if (diff <= 0) {
+              big.textContent = "We met!";
+              note.textContent = "The countdown is over.";
+              fm.textContent = "We met";
+            } else {
+              var dd = Math.floor(diff / 864e5),
+                hh = Math.floor((diff % 864e5) / 36e5),
+                mm = Math.floor((diff % 36e5) / 6e4),
+                ss = Math.floor((diff % 6e4) / 1e3);
+              big.innerHTML =
+                dd +
+                "<small>d</small>" +
+                pad(hh) +
+                "<small>h</small>" +
+                pad(mm) +
+                "<small>m</small>" +
+                pad(ss) +
+                "<small>s</small>";
+              note.textContent = mt.toLocaleDateString(undefined, {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              });
+              fm.textContent =
+                dd + " day" + (dd === 1 ? "" : "s") + " until we meet";
+            }
+          }
+        }
+
+        /* ---------- flower sprites (drawn once, reused everywhere) ---------- */
+        var S = 256,
+          CC = S / 2,
+          R = S / 2 - 3;
+        function mk(fn) {
+          var c = document.createElement("canvas");
+          c.width = c.height = S;
+          var x = c.getContext("2d");
+          x.translate(CC, CC);
+          fn(x);
+          return c;
+        }
+        function petal(x, len, wid, c0, c1, line) {
+          var g = x.createLinearGradient(0, 0, 0, -len);
+          g.addColorStop(0, c1);
+          g.addColorStop(1, c0);
+          x.fillStyle = g;
+          x.beginPath();
+          x.ellipse(0, -len / 2, wid / 2, len / 2, 0, 0, TAU);
+          x.fill();
+          x.strokeStyle = line || "rgba(90,40,30,.16)";
+          x.lineWidth = 1.5;
+          x.stroke();
+        }
+        function ring(x, n, len, wid, c0, c1, off, line) {
+          for (var i = 0; i < n; i++) {
+            x.save();
+            x.rotate((off || 0) + (i * TAU) / n);
+            petal(x, len, wid, c0, c1, line);
+            x.restore();
+          }
+        }
+        function disc(x, r, c0, c1) {
+          var g = x.createRadialGradient(0, 0, 0, 0, 0, r);
+          g.addColorStop(0, c0);
+          g.addColorStop(1, c1);
+          x.fillStyle = g;
+          x.beginPath();
+          x.arc(0, 0, r, 0, TAU);
+          x.fill();
+        }
+        function rose(p) {
+          return mk(function (x) {
+            disc(x, R * 0.9, p[1], p[2]);
+            ring(x, 9, R, R * 0.62, p[0], p[1], 0);
+            ring(x, 8, R * 0.82, R * 0.58, p[0], p[1], 0.35);
+            ring(x, 7, R * 0.62, R * 0.5, p[0], p[1], 0.1);
+            ring(x, 6, R * 0.44, R * 0.4, p[0], p[1], 0.5);
+            disc(x, R * 0.2, p[1], p[2]);
+            x.strokeStyle = "rgba(90,30,30,.35)";
+            x.lineWidth = 2;
+            x.beginPath();
+            for (var a = 0; a < 12; a += 0.1) {
+              var r = a * R * 0.015;
+              x.lineTo(Math.cos(a * 1.5) * r, Math.sin(a * 1.5) * r);
+            }
+            x.stroke();
+          });
+        }
+        function sun() {
+          return mk(function (x) {
+            ring(x, 26, R, R * 0.2, "#FCD95C", "#F0A22A", 0);
+            ring(x, 24, R * 0.84, R * 0.22, "#F9C93F", "#E48C1C", 0.12);
+            disc(x, R * 0.44, "#7B4B22", "#3A210F");
+            for (var i = 0; i < 110; i++) {
+              var r = Math.sqrt(i / 110) * R * 0.4,
+                a = i * 2.39996;
+              x.fillStyle = i % 3 ? "#5A3519" : "#A67A3C";
+              x.beginPath();
+              x.arc(Math.cos(a) * r, Math.sin(a) * r, 3, 0, TAU);
+              x.fill();
+            }
+          });
+        }
+        function hyd(cols) {
+          return mk(function (x) {
+            disc(x, R * 0.88, cols[0], cols[1]);
+            for (var i = 0; i < 34; i++) {
+              var r = Math.sqrt(i / 34) * R * 0.76,
+                a = i * 2.39996;
+              x.save();
+              x.translate(Math.cos(a) * r, Math.sin(a) * r);
+              x.rotate(i);
+              ring(
+                x,
+                4,
+                R * 0.24,
+                R * 0.2,
+                cols[i % cols.length],
+                cols[(i + 1) % cols.length],
+                0,
+                "rgba(40,40,100,.25)",
+              );
+              disc(x, R * 0.04, "#F5E27A", "#D9B84A");
+              x.restore();
+            }
+          });
+        }
+        function pansy() {
+          return mk(function (x) {
+            ring(x, 5, R, R * 0.82, "#A98BEA", "#5E3FA6", 0.3);
+            ring(x, 5, R * 0.58, R * 0.46, "#3E2A7E", "#251650", 0.3);
+            disc(x, R * 0.12, "#F8DD62", "#E3B83A");
+          });
+        }
+        function daisy() {
+          return mk(function (x) {
+            ring(x, 18, R, R * 0.17, "#FFFFFF", "#EDE3BE", 0);
+            ring(x, 16, R * 0.84, R * 0.18, "#FFFFFF", "#F2E9C8", 0.1);
+            disc(x, R * 0.2, "#F8D04D", "#D9A21F");
+          });
+        }
+        var SP = [
+          rose(["#FFD9C9", "#F4A08A", "#D9654F"]),
+          rose(["#FFC9BA", "#EE7B68", "#C94A3F"]),
+          rose(["#FBC4D3", "#E88AA6", "#C45A7C"]),
+          rose(["#FFE2BE", "#F6B073", "#DC8340"]),
+          sun(),
+          hyd(["#9DB2EE", "#B7C2F2", "#7F96DB"]),
+          hyd(["#C7B3EA", "#D8C9F2", "#A58AD6"]),
+          pansy(),
+          daisy(),
+        ];
+        var WALL = [0, 1, 2, 3, 0, 1, 4, 4, 4, 5, 6, 7, 8, 8];
+
+        function paint(cvs, w, h, items, k) {
+          cvs.width = w * dpr;
+          cvs.height = h * dpr;
+          var x = cvs.getContext("2d");
+          x.setTransform(dpr, 0, 0, dpr, 0, 0);
+          x.clearRect(0, 0, w, h);
+          items.forEach(function (it) {
+            var r = it[2] * k;
+            x.save();
+            x.translate(it[0] * w, it[1] * h);
+            x.rotate(it[4]);
+            x.drawImage(SP[it[3]], -r, -r, r * 2, r * 2);
+            x.restore();
+          });
+        }
+        var DECOR = [
+          [0.02, 0.98, 95, 4, 0.3],
+          [0.13, 1.03, 75, 0, 1],
+          [0.07, 0.86, 62, 8, 2],
+          [0.22, 1.01, 58, 5, 0],
+          [0, 0.79, 52, 1, 1.5],
+          [0.17, 0.9, 50, 7, 0.7],
+          [0.98, 0.02, 90, 0, 0],
+          [0.88, -0.01, 70, 4, 1],
+          [0.96, 0.14, 58, 6, 2],
+          [0.8, 0.05, 48, 8, 0.5],
+        ];
+        function drawDecor() {
+          var c = $("decor"),
+            w = c.clientWidth,
+            h = c.clientHeight,
+            k = Math.max(0.55, Math.min(1.1, Math.min(w, h) / 700));
+          paint(c, w, h, DECOR, k);
+        }
+        function drawCardArt() {
+          var c = $("cardArt"),
+            w = c.clientWidth || 300,
+            h = c.clientHeight || 400;
+          paint(
+            c,
+            w,
+            h,
+            [
+              [0.18, 0.9, 58, 0, 0],
+              [0.5, 0.94, 68, 4, 1],
+              [0.82, 0.9, 58, 1, 2],
+              [0.34, 0.8, 46, 8, 0.4],
+              [0.66, 0.8, 46, 5, 1.2],
+              [0.5, 0.7, 38, 7, 0.8],
+            ],
+            1,
+          );
+        }
+        function drawBouquet() {
+          var c = $("bq"),
+            w = 220,
+            h = 280;
+          c.width = w * dpr;
+          c.height = h * dpr;
+          var x = c.getContext("2d");
+          x.scale(dpr, dpr);
+          var fl = [
+            [110, 62, 40, 4],
+            [62, 94, 32, 0],
+            [158, 94, 32, 1],
+            [40, 128, 27, 8],
+            [180, 126, 27, 2],
+            [86, 118, 30, 3],
+            [134, 118, 30, 6],
+            [110, 104, 26, 7],
+          ];
+          x.strokeStyle = "#4F8F5E";
+          x.lineWidth = 4;
+          x.lineCap = "round";
+          fl.forEach(function (f) {
+            x.beginPath();
+            x.moveTo(110, 210);
+            x.lineTo(f[0], f[1]);
+            x.stroke();
+          });
+          x.fillStyle = "#BFE7DF";
+          x.strokeStyle = "#7FBFB3";
+          x.lineWidth = 2;
+          x.beginPath();
+          x.moveTo(28, 142);
+          x.lineTo(192, 142);
+          x.lineTo(110, 270);
+          x.closePath();
+          x.fill();
+          x.stroke();
+          x.strokeStyle = "rgba(255,255,255,.7)";
+          x.beginPath();
+          x.moveTo(60, 142);
+          x.lineTo(110, 262);
+          x.moveTo(160, 142);
+          x.lineTo(110, 262);
+          x.stroke();
+          fl.forEach(function (f) {
+            x.drawImage(SP[f[3]], f[0] - f[2], f[1] - f[2], f[2] * 2, f[2] * 2);
+          });
+          x.fillStyle = "#C2492F";
+          x.beginPath();
+          x.moveTo(62, 188);
+          x.lineTo(158, 188);
+          x.lineTo(154, 200);
+          x.lineTo(66, 200);
+          x.closePath();
+          x.fill();
+          x.beginPath();
+          x.arc(110, 194, 8, 0, TAU);
+          x.fill();
+        }
+
+        /* ---------- bloom scene ---------- */
+        var cv = $("bloom"),
+          cx = cv.getContext("2d"),
+          W = 0,
+          H = 0,
+          flowers = [],
+          maxD = 1,
+          started = false,
+          t0 = 0,
+          advanced = false,
+          raf = 0,
+          advT = 0,
+          BS = 0.5,
+          T = 3.4;
+        function ease(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+        function easeBack(t) {
+          var c = 1.4;
+          return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
+        }
+        function clamp(v) {
+          return v < 0 ? 0 : v > 1 ? 1 : v;
+        }
+        function layout() {
+          var r = cv.parentNode.getBoundingClientRect();
+          W = r.width;
+          H = r.height;
+          if (!W || !H) return;
+          cv.width = W * dpr;
+          cv.height = H * dpr;
+          var k = Math.max(0.6, Math.min(1.1, Math.min(W, H) / 650)),
+            g = 62 * k,
+            cxm = W / 2,
+            cym = H / 2,
+            ballR = 170 * k;
+          flowers = [];
+          for (var y = -g / 2; y < H + g; y += g)
+            for (var x = -g / 2; x < W + g; x += g) {
+              var fx = x + (Math.random() - 0.5) * g * 0.8,
+                fy = y + (Math.random() - 0.5) * g * 0.8,
+                d = Math.hypot(fx - cxm, fy - cym);
+              flowers.push({
+                x: fx,
+                y: fy,
+                r: (40 + Math.random() * 32) * k,
+                d: d,
+                s: SP[WALL[Math.floor(Math.random() * WALL.length)]],
+                rot: Math.random() * TAU,
+                ball: d < ballR,
+              });
+            }
+          flowers.sort(function (a, b) {
+            return (a.ball ? 1 : 0) - (b.ball ? 1 : 0) || Math.random() - 0.5;
+          });
+          maxD = Math.hypot(cxm, cym) + g;
+        }
+        function frame(ts) {
+          raf = requestAnimationFrame(frame);
+          if (!W) return;
+          var t = started ? (ts - t0) / 1000 : -1,
+            vel = maxD / T,
+            cxm = W / 2,
+            cym = H / 2;
+          cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cx.clearRect(0, 0, W, H);
+          for (var i = 0; i < flowers.length; i++) {
+            var f = flowers[i],
+              px = f.x,
+              py = f.y,
+              s,
+              off = 0;
+            if (f.ball) {
+              var e = started ? ease(clamp((t - f.d / vel) / 1)) : 0,
+                sc = BS + (1 - BS) * e;
+              px = cxm + (f.x - cxm) * sc;
+              py = cym + (f.y - cym) * sc;
+              s = sc;
+              if (!started && !reduce) {
+                s *= 1 + 0.03 * Math.sin(ts / 450 + f.d);
+                off = Math.sin(ts / 900 + f.d) * 0.06;
+              }
+            } else {
+              if (!started) continue;
+              var l = clamp((t - f.d / vel) / 0.8);
+              if (l <= 0) continue;
+              s = easeBack(l);
+              off = (1 - l) * 1.2;
+            }
+            var sz = f.r * 2 * s;
+            cx.save();
+            cx.translate(px, py);
+            cx.rotate(f.rot + off);
+            cx.drawImage(f.s, -sz / 2, -sz / 2, sz, sz);
+            cx.restore();
+          }
+          if (started && !advanced && t > T + 0.9) {
+            advanced = true;
+            goTo(1);
+          }
+        }
+        function startBloom() {
+          if (started) return;
+          started = true;
+          t0 = performance.now();
+          T = reduce ? 0.4 : 3.4;
+          $("tapBtn").classList.add("gone");
+          $("forTag").classList.add("gone");
+          $("nav").hidden = false;
+        }
+        function resetBloom() {
+          started = false;
+          advanced = false;
+          $("tapBtn").classList.remove("gone");
+          $("forTag").classList.remove("gone");
+          layout();
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(frame);
+        }
+        $("tapBtn").addEventListener("click", startBloom);
+        cv.addEventListener("click", startBloom);
+
+        /* ---------- scenes ---------- */
+        var N = 9,
+          cur = 0,
+          app = $("app"),
+          scenes = Array.prototype.slice.call(
+            document.querySelectorAll(".scene"),
+          ),
+          dots = [];
+        var names = [
+          "Bloom",
+          "Note",
+          "Our month",
+          "Card",
+          "Album",
+          "Letter",
+          "Our dreams",
+          "A message",
+          "Finale",
+        ];
+        names.forEach(function (n, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "dot";
+          b.setAttribute("aria-label", n);
+          b.addEventListener("click", function () {
+            goTo(i);
+          });
+          $("dots").appendChild(b);
+          dots.push(b);
+        });
+        function goTo(i) {
+          i = Math.max(0, Math.min(N - 1, i));
+          cur = i;
+          scenes.forEach(function (s, j) {
+            s.classList.toggle("active", j === i);
+            s.inert = j !== i;
+          });
+          app.dataset.scene = i;
+          dots.forEach(function (d, j) {
+            d.setAttribute("aria-current", j === i ? "true" : "false");
+          });
+          $("prev").disabled = i === 0;
+          $("next2").disabled = i === N - 1;
+          if (i === 0) {
+            resetBloom();
+            $("nav").hidden = true;
+          } else {
+            cancelAnimationFrame(raf);
+            $("nav").hidden = false;
+          }
+          if (i === 3) drawCardArt();
+          if (i === 4) renderAlbum();
+          if (i === 8) buildCubes();
+          if (i === 3) {
+            closeCard();
+          }
+          if (i === 5) {
+            closeEnv();
+          }
+        }
+        $("prev").addEventListener("click", function () {
+          goTo(cur - 1);
+        });
+        $("next2").addEventListener("click", function () {
+          goTo(cur + 1);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !$("player").hidden) {
+            closePlayer();
+            return;
+          }
+          if (!$("player").hidden) return;
+          if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+          if (e.key === "ArrowRight" && cur > 0) goTo(cur + 1);
+          if (e.key === "ArrowLeft" && cur > 0) goTo(cur - 1);
+        });
+        $("replay").addEventListener("click", function () {
+          goTo(0);
+        });
+
+        /* greeting card */
+        var gc = $("gcard");
+        function toggleCard() {
+          var o = !gc.classList.contains("open");
+          gc.classList.toggle("open", o);
+          gc.setAttribute("aria-expanded", o);
+          $("cardHint").textContent = o
+            ? "Tap again to close"
+            : "Tap the card to open";
+        }
+        function closeCard() {
+          gc.classList.remove("open");
+          gc.setAttribute("aria-expanded", "false");
+          $("cardHint").textContent = "Tap the card to open";
+        }
+        gc.addEventListener("click", toggleCard);
+        gc.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+
+        /* album */
+        var albums = [
+          {
+            name: "Us",
+            ph: "Your photo here",
+            photos: [
+              {
+                src: "assets/images/my-princess/her-photo.jpg",
+                cap: "My beautiful girl",
+              },
+              {
+                src: "assets/images/my-princess/morning-selfie.jpg",
+                cap: "Good morning selfie",
+              },
+              { cap: "Movie night, apart" },
+              { cap: "The day it got official" },
+            ],
+          },
+          {
+            name: "Roblox",
+            ph: "Your screenshot here",
+            photos: [
+              {
+                src: "assets/images/roblox/our-roblox-game.png",
+                cap: "Our Roblox moment together",
+              },
+              { cap: "Building together" },
+              { cap: "Obby night" },
+              { cap: "Our funny avatars" },
+            ],
+          },
+          {
+            name: "Mobile Legends",
+            ph: "Your screenshot here",
+            photos: [
+              { cap: "First match together" },
+              { cap: "Squad up" },
+              { cap: "Victory screen" },
+              { cap: "The big comeback" },
+            ],
+          },
+        ];
+        var ai = 0,
+          fl = 0; /* how many leaves of the book are turned (0 = closed) */
+        function renderTabs() {
+          var t = $("tabs");
+          t.innerHTML = "";
+          albums.forEach(function (a, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "tab";
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-selected", i === ai ? "true" : "false");
+            b.textContent = a.name;
+            b.addEventListener("click", function () {
+              ai = i;
+              fl = fl > 0 ? 1 : 0;
+              renderAlbum();
+            });
+            t.appendChild(b);
+          });
+        }
+        $("newAlb").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var v = $("albName").value.trim();
+          if (!v) return;
+          albums.push({
+            name: v,
+            ph: "Your photo here",
+            photos: [{ cap: "First page" }, { cap: "Second page" }],
+          });
+          ai = albums.length - 1;
+          fl = 0;
+          $("albName").value = "";
+          renderAlbum();
+        });
+        function pagePhoto(p, idx) {
+          var d = document.createElement("div");
+          d.className = "pg";
+          if (!p) return d;
+          var ph = document.createElement("div");
+          ph.className = "photo p" + (idx % 4);
+          if (p.src) {
+            var im = document.createElement("img");
+            im.src = p.src;
+            im.alt = p.cap;
+            ph.appendChild(im);
+          } else ph.textContent = albums[ai].ph;
+          var c = document.createElement("div");
+          c.className = "cap";
+          c.textContent = p.cap;
+          d.appendChild(ph);
+          d.appendChild(c);
+          return d;
+        }
+        function makeSide(kind, content) {
+          var s = document.createElement("div");
+          s.className = "side " + kind;
+          if (content) s.appendChild(content);
+          return s;
+        }
+        var THEMES = [
+          {
+            cls: "t-us",
+            eyebrow: "A little book",
+            art: "flowers",
+            end: ["The end", "for now, with love"],
+          },
+          {
+            cls: "t-sun",
+            eyebrow: "Another chapter",
+            art: "sunflowers",
+            end: ["The end", "for now, with love"],
+          },
+        ];
+        var bookLeaves = [],
+          prevFl = 0,
+          closeBtn = null;
+        function paintCover(art, kind, w, h) {
+          var k = Math.min(1, w / 300);
+          if (kind === "sunflowers")
+            paint(
+              art,
+              w,
+              h,
+              [
+                [0.18, 0.92, 46, 4, 0],
+                [0.5, 0.96, 56, 4, 1],
+                [0.82, 0.92, 46, 3, 2],
+                [0.34, 0.78, 36, 8, 0.4],
+                [0.66, 0.78, 36, 3, 1.2],
+                [0.5, 0.64, 30, 0, 0.8],
+              ],
+              k,
+            );
+          else
+            paint(
+              art,
+              w,
+              h,
+              [
+                [0.2, 0.9, 44, 0, 0],
+                [0.5, 0.95, 52, 4, 1],
+                [0.8, 0.9, 44, 1, 2],
+                [0.33, 0.78, 34, 8, 0.4],
+                [0.67, 0.78, 34, 5, 1.2],
+              ],
+              k,
+            );
+        }
+        function buildBook() {
+          var photos = albums[ai].photos,
+            book = $("book"),
+            theme = THEMES[ai < 3 ? 0 : 1];
+          $("bookwrap").className = "bookwrap " + theme.cls;
+          book.innerHTML = "";
+          var end = document.createElement("div");
+          end.className = "endpage";
+          end.innerHTML =
+            '<span class="end-t"></span><span class="cv-names"></span>';
+          end.querySelector(".end-t").textContent = theme.end[0];
+          end.querySelector(".cv-names").textContent = theme.end[1];
+          closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "btn endbtn";
+          closeBtn.textContent = "Close the book";
+          closeBtn.tabIndex = -1;
+          closeBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            fl = 0;
+            updateBook();
+          });
+          end.appendChild(closeBtn);
+          book.appendChild(end);
+          var leaves = [];
+          /* leaf 0 is the hard cover: front = cover art, back = dedication page */
+          var cover = document.createElement("div");
+          cover.className = "leaf";
+          var cf = document.createElement("div");
+          cf.className = "cvfront";
+          cf.innerHTML =
+            '<span class="cv-eyebrow"></span><span class="cv-title"></span><span class="cv-names"></span><canvas class="cv-art" aria-hidden="true"></canvas>';
+          cf.querySelector(".cv-eyebrow").textContent =
+            ai === 1 || ai === 2 ? albums[ai].name : theme.eyebrow;
+          cf.querySelector(".cv-title").textContent =
+            ai < 3 ? "Our Album" : albums[ai].name;
+          cf.querySelector(".cv-names").textContent = cfg.a + " & " + cfg.b;
+          var ded = document.createElement("div");
+          ded.className = "pg dedic";
+          ded.innerHTML =
+            '<span class="eyebrow">For</span><span class="ded-name"></span><span class="ded-sub"></span>';
+          ded.querySelector(".ded-name").textContent = cfg.b;
+          ded.querySelector(".ded-sub").textContent =
+            albums[ai].name + " · with love from " + cfg.a;
+          cover.appendChild(makeSide("front cvside", cf));
+          cover.appendChild(makeSide("back", ded));
+          leaves.push(cover);
+          /* photo leaves: front = photo 2j (right page), back = photo 2j+1 (left page) */
+          var nl = Math.max(1, Math.ceil(photos.length / 2));
+          for (var j = 0; j < nl; j++) {
+            var lf = document.createElement("div");
+            lf.className = "leaf";
+            lf.appendChild(makeSide("front", pagePhoto(photos[2 * j], 2 * j)));
+            lf.appendChild(
+              makeSide("back", pagePhoto(photos[2 * j + 1], 2 * j + 1)),
+            );
+            leaves.push(lf);
+          }
+          leaves.forEach(function (lf, idx) {
+            lf.addEventListener("click", function () {
+              fl = idx < fl ? idx : idx + 1;
+              updateBook();
+            });
+            book.appendChild(lf);
+          });
+          bookLeaves = leaves;
+          var art = book.querySelector(".cv-art");
+          if (art)
+            paintCover(
+              art,
+              theme.art,
+              art.clientWidth || 160,
+              art.clientHeight || 220,
+            );
+        }
+        function updateBook() {
+          var n = bookLeaves.length,
+            old = prevFl;
+          fl = Math.max(0, Math.min(n, fl));
+          var lo = Math.min(old, fl),
+            hi = Math.max(old, fl);
+          bookLeaves.forEach(function (lf, idx) {
+            var flipped = idx < fl,
+              d = 0;
+            /* several leaves at once turn one after another, like fanning pages */
+            if (idx >= lo && idx < hi)
+              d = (fl < old ? old - 1 - idx : idx - old) * 90;
+            lf.style.transitionDelay = d + "ms," + (d + 500) + "ms";
+            lf.classList.toggle("flipped", flipped);
+            /* flipped leaves stack later-on-top, unflipped earlier-on-top; z-index switches mid-turn */
+            lf.style.zIndex = flipped ? idx + 1 : n - idx + 1;
+          });
+          prevFl = fl;
+          /* when closing, wait for the pages to settle before the book slides back to the middle */
+          $("book").style.setProperty(
+            "--bd",
+            fl === 0 && old > 0 ? (old - 1) * 90 + 450 + "ms" : "0ms",
+          );
+          $("book").classList.toggle("open", fl > 0);
+          var atEnd = fl >= n;
+          if (closeBtn) closeBtn.tabIndex = atEnd ? 0 : -1;
+          $("aPrev").disabled = fl === 0;
+          $("aNext").textContent = atEnd ? "Close the book" : "Next ›";
+          $("aCount").textContent =
+            fl === 0
+              ? "Tap to open"
+              : atEnd
+                ? "The end"
+                : "Spread " + fl + " of " + (n - 1);
+        }
+        function renderAlbum() {
+          renderTabs();
+          buildBook();
+          prevFl = fl;
+          updateBook();
+        }
+        $("aPrev").addEventListener("click", function () {
+          fl--;
+          updateBook();
+        });
+        $("aNext").addEventListener("click", function () {
+          fl = fl >= bookLeaves.length ? 0 : fl + 1;
+          updateBook();
+        });
+        $("file").addEventListener("change", function (e) {
+          var files = Array.prototype.slice.call(e.target.files);
+          if (!files.length) return;
+          var al = albums[ai];
+          al.photos = al.photos.filter(function (p) {
+            return p.src;
+          });
+          var pending = files.length;
+          files.forEach(function (f) {
+            var r = new FileReader();
+            r.onload = function () {
+              al.photos.push({
+                src: r.result,
+                cap: f.name.replace(/\.[^.]+$/, "").slice(0, 28),
+              });
+              if (--pending === 0) {
+                var last = al.photos.length - 1;
+                fl = Math.floor(last / 2) + 1 + (last % 2);
+                renderAlbum();
+              }
+            };
+            r.onerror = function () {
+              if (--pending === 0) renderAlbum();
+            };
+            r.readAsDataURL(f);
+          });
+          e.target.value = "";
+        });
+
+        /* envelope */
+        var env = $("env"),
+          sc5 = $("sc5"),
+          envT = 0;
+        function openEnv() {
+          if (env.classList.contains("open")) return;
+          env.classList.add("open");
+          env.setAttribute("aria-expanded", "true");
+          $("envHint").textContent = "";
+          envT = setTimeout(
+            function () {
+              sc5.classList.add("reading");
+            },
+            reduce ? 100 : 1400,
+          );
+        }
+        function closeEnv() {
+          clearTimeout(envT);
+          sc5.classList.remove("reading");
+          env.classList.remove("open");
+          env.setAttribute("aria-expanded", "false");
+          $("envHint").textContent = "Tap the envelope to open";
+        }
+        env.addEventListener("click", openEnv);
+        env.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openEnv();
+          }
+        });
+        $("closeLetter").addEventListener("click", closeEnv);
+
+        /* finale cubes */
+        var cubeToken = 0;
+        function buildCubes() {
+          var box = $("cubes");
+          box.innerHTML = "";
+          var token = ++cubeToken;
+          var imgs = [];
+          albums.forEach(function (a) {
+            a.photos.forEach(function (p) {
+              if (p.src && imgs.indexOf(p.src) === -1) imgs.push(p.src);
+            });
+          });
+          var tints = [
+            "linear-gradient(135deg,#E0F7F4,#FAF7DE)",
+            "linear-gradient(135deg,#FAF7DE,#F6C9B8)",
+            "linear-gradient(135deg,#BFE7DF,#E0F7F4)",
+            "linear-gradient(135deg,#F2B5A2,#FAF7DE)",
+          ];
+          /* darker sides and top/bottom so each cube reads as a solid block */
+          var shades = [0, 0.06, 0.18, 0.18, 0.32, 0.32];
+          var good = [],
+            faces = [];
+          function paintFace(o) {
+            var sh = "rgba(15,36,33," + shades[o.f] + ")";
+            var layers = ["linear-gradient(" + sh + "," + sh + ")"];
+            /* the photo is only layered on once it has really loaded */
+            if (good.length)
+              layers.push('url("' + encodeURI(good[o.k % good.length]) + '")');
+            layers.push(tints[o.k % tints.length]);
+            o.el.style.backgroundImage = layers.join(",");
+          }
+          var count = window.innerWidth < 600 ? 9 : 14;
+          for (var i = 0; i < count; i++) {
+            var c = document.createElement("div");
+            c.className = "cube";
+            c.style.setProperty("--s", 52 + Math.random() * 48 + "px");
+            c.style.left = 4 + Math.random() * 88 + "%";
+            c.style.setProperty("--d", 16 + Math.random() * 14 + "s");
+            c.style.setProperty("--dl", "-" + Math.random() * 20 + "s");
+            for (var f = 0; f < 6; f++) {
+              var s = document.createElement("i");
+              var o = { el: s, f: f, k: i + f };
+              faces.push(o);
+              paintFace(o);
+              c.appendChild(s);
+            }
+            box.appendChild(c);
+          }
+          imgs.forEach(function (src) {
+            var im = new Image();
+            im.onload = function () {
+              if (token !== cubeToken) return;
+              good.push(src);
+              faces.forEach(paintFace);
+            };
+            im.src = src;
+          });
+        }
+
+        /* record player */
+        var pl = $("player"),
+          aud = $("aud"),
+          arm = $("arm"),
+          vinyl = $("vinyl"),
+          songFiles = {
+            "Westlife - My Love": "assets/songs/westlife-my-love.mp3",
+            "Shane Filan - Beautiful In White":
+              "assets/songs/shane-filan-beautiful-in-white.mp3",
+            "Michael Learns To Rock - Take Me To Your Heart":
+              "assets/songs/mltr-take-me-to-your-heart.mp3",
+            "Elvis Presley - Can't Help Falling in Love":
+              "assets/songs/elvis-presley-cant-help-falling-in-love.mp3",
+            "Elliot James Reay - I Think They Call This Love":
+              "assets/songs/Elliot James Reay - I Think They Call This Love (Lyrics).mp3",
+            "Ruth B. - Dandelions":
+              "assets/songs/Ruth B. - Dandelions (Lyrics).mp3",
+            "Stephen Sanchez - Until I Found You":
+              "assets/songs/Stephen Sanchez - Until I Found You (Lyrics).mp3",
+          },
+          curSong = "",
+          playing = false,
+          armT = 0,
+          closeT = 0,
+          ctxA = null,
+          crkGain = null;
+        function crackle(on) {
+          try {
+            if (!ctxA) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return;
+              ctxA = new AC();
+              var len = ctxA.sampleRate * 4,
+                buf = ctxA.createBuffer(1, len, ctxA.sampleRate),
+                d = buf.getChannelData(0);
+              for (var i = 0; i < len; i++) {
+                d[i] =
+                  Math.random() < 0.0006
+                    ? Math.random() * 2 - 1
+                    : (Math.random() * 2 - 1) * 0.012;
+              }
+              var src = ctxA.createBufferSource();
+              src.buffer = buf;
+              src.loop = true;
+              var hp = ctxA.createBiquadFilter();
+              hp.type = "highpass";
+              hp.frequency.value = 800;
+              crkGain = ctxA.createGain();
+              crkGain.gain.value = 0;
+              src.connect(hp);
+              hp.connect(crkGain);
+              crkGain.connect(ctxA.destination);
+              src.start();
+            }
+            if (ctxA.state === "suspended") ctxA.resume();
+            var g = crkGain.gain,
+              now = ctxA.currentTime;
+            g.cancelScheduledValues(now);
+            g.setValueAtTime(g.value, now);
+            g.linearRampToValueAtTime(
+              on ? (songFiles[curSong] ? 0.14 : 0.28) : 0,
+              now + (on ? 1 : 0.2),
+            );
+          } catch (e) {}
+        }
+        function setPlaying(on) {
+          playing = on;
+          vinyl.classList.toggle("on", on);
+          clearTimeout(armT);
+          armT = setTimeout(
+            function () {
+              arm.classList.toggle("on", on);
+            },
+            on ? (reduce ? 0 : 650) : 0,
+          );
+          $("plPlay").textContent = on ? "Pause" : "Play";
+          if (on) {
+            if (songFiles[curSong]) {
+              var pr = aud.play();
+              if (pr && pr.catch) pr.catch(function () {});
+            }
+            crackle(true);
+          } else {
+            aud.pause();
+            crackle(false);
+          }
+        }
+        function updateNote() {
+          var has = !!songFiles[curSong];
+          $("plBar").hidden = !has;
+          $("plNote").textContent = has
+            ? "Playing the song with the record crackle on top."
+            : "This song does not have an audio file included.";
+        }
+        function openPlayer(s) {
+          clearTimeout(closeT);
+          aud.pause();
+          curSong = s;
+          var i = s.indexOf(" - "),
+            artist = i > 0 ? s.slice(0, i) : "",
+            title = i > 0 ? s.slice(i + 3) : s;
+          $("plTitle").textContent = title;
+          $("plArtist").textContent = artist;
+          $("plLabel").textContent = title;
+          $("plSleeve").textContent = artist || "Our song";
+          $("plYt").href =
+            "https://www.youtube.com/results?search_query=" +
+            encodeURIComponent(s);
+          $("plFill").style.width = "0%";
+          if (songFiles[s]) {
+            aud.src = songFiles[s];
+          } else {
+            aud.removeAttribute("src");
+            aud.load();
+          }
+          updateNote();
+          vinyl.classList.remove("on");
+          arm.classList.remove("on");
+          pl.hidden = false;
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              pl.classList.add("show");
+            });
+          });
+          setPlaying(true);
+          $("plPlay").focus({ preventScroll: true });
+        }
+        function closePlayer() {
+          setPlaying(false);
+          pl.classList.remove("show");
+          closeT = setTimeout(
+            function () {
+              pl.hidden = true;
+            },
+            reduce ? 20 : 380,
+          );
+        }
+        $("plPlay").addEventListener("click", function () {
+          setPlaying(!playing);
+        });
+        $("plClose").addEventListener("click", closePlayer);
+        pl.addEventListener("click", function (e) {
+          if (e.target === pl) closePlayer();
+        });
+        aud.addEventListener("timeupdate", function () {
+          if (aud.duration)
+            $("plFill").style.width =
+              (aud.currentTime / aud.duration) * 100 + "%";
+        });
+        aud.addEventListener("ended", function () {
+          setPlaying(false);
+        });
+
+        /* settings panel */
+        var form = $("settings"),
+          gear = $("gear");
+        gear.addEventListener("click", function () {
+          var open = !form.classList.contains("open");
+          form.classList.toggle("open", open);
+          gear.setAttribute("aria-expanded", open);
+          $("inA").value = cfg.a;
+          $("inB").value = cfg.b;
+          $("inDate").value = cfg.date;
+          $("inMeet").value = cfg.meet;
+          $("inSongs").value = (cfg.songs || []).join("\n");
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          cfg.a = $("inA").value.trim() || DEF.a;
+          cfg.b = $("inB").value.trim() || DEF.b;
+          cfg.date = $("inDate").value || cfg.date;
+          cfg.meet = $("inMeet").value;
+          cfg.songs = $("inSongs")
+            .value.split("\n")
+            .map(function (s) {
+              return s.trim();
+            })
+            .filter(Boolean)
+            .slice(0, 12);
+          try {
+            localStorage.setItem("our-story-v3", JSON.stringify(cfg));
+          } catch (err) {}
+          applyText();
+          tick();
+          form.classList.remove("open");
+          gear.setAttribute("aria-expanded", "false");
+        });
+
+        /* boot */
+        applyText();
+        tick();
+        setInterval(tick, 1000);
+        setInterval(renderMsg, 60000);
+        drawDecor();
+        drawBouquet();
+        renderAlbum();
+        layout();
+        raf = requestAnimationFrame(frame);
+        dots[0].setAttribute("aria-current", "true");
+        $("prev").disabled = true;
+        scenes.forEach(function (s, j) {
+          s.inert = j !== 0;
+        });
+        var rt = 0;
+        window.addEventListener("resize", function () {
+          clearTimeout(rt);
+          rt = setTimeout(function () {
+            drawDecor();
+            if (cur === 0) layout();
+          }, 150);
+        });
+      })();
+    </script>
+  </body>
+</html>
